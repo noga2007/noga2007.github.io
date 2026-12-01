@@ -286,7 +286,8 @@ function initForm(){
       deliverables: form.deliverables.value.trim(),
       budget: form.budget.value.trim()||'—',
       message: form.message.value.trim(),
-      _subject: 'Brand inquiry: '+form.brand.value.trim()+' (nogaadel.co)'
+      _subject: 'Brand inquiry: '+form.brand.value.trim()+' (nogaadel.co)',
+      _gotcha: form._gotcha ? form._gotcha.value : ''
     };
     var ac=('AbortController' in window)?new AbortController():null; var to=setTimeout(function(){ if(ac) ac.abort(); },20000);
     function fail(msg){

@@ -150,6 +150,7 @@ function buildForm(m,stage){
   var iCo=field('company','company','input',{type:'text',autocomplete:'organization',required:'required',maxlength:'100'});
   var iPh=field('phone','phone','input',{type:'tel',inputmode:'tel',autocomplete:'tel',required:'required',maxlength:'30',dir:'ltr'});
   var iDet=field('details','details','textarea',{required:'required',maxlength:'1500'});
+  var iGotcha=el('input'); iGotcha.type='text'; iGotcha.name='_gotcha'; iGotcha.tabIndex=-1; iGotcha.setAttribute('autocomplete','off'); iGotcha.setAttribute('aria-hidden','true'); iGotcha.style.display='none'; f.appendChild(iGotcha);
   var note=el('p','gift-note'); note.setAttribute('role','status'); f.appendChild(note);
   var btn=el('button','btn-fan primary',tx('send')); btn.type='submit'; f.appendChild(btn);
   f.addEventListener('submit',function(ev){
@@ -159,7 +160,7 @@ function buildForm(m,stage){
     if(v.phone.replace(/[^0-9\u0660-\u0669]/g,'').length<7){ note.textContent=tx('badPhone'); return; }
     btn.disabled=true; btn.textContent=tx('sending');
     var subject='[\u0637\u0644\u0628 \u0641\u064a\u062f\u064a\u0648 \u0645\u062c\u0627\u0646\u064a - '+v.company+']';
-    var data={request_type:'free_tiktok_video',name:v.name,company:v.company,phone:v.phone,details:v.details,_subject:subject};
+    var data={request_type:'free_tiktok_video',name:v.name,company:v.company,phone:v.phone,details:v.details,_subject:subject,_gotcha:iGotcha.value};
     function failed(msg){
       btn.disabled=false; btn.textContent=tx('send'); note.textContent=msg+' ';
       var lines=['Name: '+v.name,'Company / Brand: '+v.company,'Phone: '+v.phone,'','Product & video details:',v.details];
